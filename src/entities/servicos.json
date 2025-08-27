@@ -1,0 +1,62 @@
+
+{
+  "name": "servicos",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["nome", "preco", "duracao", "ativo"],
+        "properties": {
+          "nome": {
+            "bsonType": "string",
+            "description": "Nome do serviço"
+          },
+          "descricao": {
+            "bsonType": "string",
+            "description": "Descrição detalhada do serviço"
+          },
+          "preco": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Preço do serviço em reais"
+          },
+          "duracao": {
+            "bsonType": "int",
+            "minimum": 15,
+            "description": "Duração em minutos"
+          },
+          "categoria": {
+            "bsonType": "string",
+            "enum": ["corte", "barba", "combo", "tratamento"],
+            "description": "Categoria do serviço"
+          },
+          "ativo": {
+            "bsonType": "bool",
+            "description": "Se o serviço está disponível"
+          },
+          "imagemUrl": {
+            "bsonType": "string",
+            "description": "URL da imagem do serviço"
+          },
+          "creator": {
+            "bsonType": "string",
+            "description": "Criador do registro"
+          },
+          "createdAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data de criação ISO 8601"
+          },
+          "updatedAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data de atualização ISO 8601"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

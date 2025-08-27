@@ -1,0 +1,75 @@
+
+{
+  "name": "profissionais",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["nome", "especialidades", "ativo"],
+        "properties": {
+          "nome": {
+            "bsonType": "string",
+            "description": "Nome do profissional"
+          },
+          "foto": {
+            "bsonType": "string",
+            "description": "URL da foto do profissional"
+          },
+          "especialidades": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "string"
+            },
+            "description": "Lista de especialidades"
+          },
+          "experiencia": {
+            "bsonType": "string",
+            "description": "Tempo de experiência"
+          },
+          "avaliacao": {
+            "bsonType": "number",
+            "minimum": 0,
+            "maximum": 5,
+            "description": "Avaliação média"
+          },
+          "horarioInicio": {
+            "bsonType": "string",
+            "description": "Horário de início do trabalho"
+          },
+          "horarioFim": {
+            "bsonType": "string",
+            "description": "Horário de fim do trabalho"
+          },
+          "diasTrabalho": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "string"
+            },
+            "description": "Dias da semana que trabalha"
+          },
+          "ativo": {
+            "bsonType": "bool",
+            "description": "Se o profissional está ativo"
+          },
+          "creator": {
+            "bsonType": "string",
+            "description": "Criador do registro"
+          },
+          "createdAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data de criação ISO 8601"
+          },
+          "updatedAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data de atualização ISO 8601"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

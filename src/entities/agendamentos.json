@@ -1,0 +1,65 @@
+
+{
+  "name": "agendamentos",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["user_id", "profissional_id", "servico_id", "data", "horario", "status"],
+        "properties": {
+          "user_id": {
+            "bsonType": "string",
+            "description": "ID do usuário que fez o agendamento"
+          },
+          "profissional_id": {
+            "bsonType": "string",
+            "description": "ID do profissional escolhido"
+          },
+          "servico_id": {
+            "bsonType": "string",
+            "description": "ID do serviço escolhido"
+          },
+          "data": {
+            "bsonType": "string",
+            "description": "Data do agendamento (YYYY-MM-DD)"
+          },
+          "horario": {
+            "bsonType": "string",
+            "description": "Horário do agendamento (HH:MM)"
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": ["agendado", "confirmado", "cancelado", "concluido"],
+            "description": "Status do agendamento"
+          },
+          "observacoes": {
+            "bsonType": "string",
+            "description": "Observações do cliente"
+          },
+          "valorTotal": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Valor total do serviço"
+          },
+          "creator": {
+            "bsonType": "string",
+            "description": "Criador do registro"
+          },
+          "createdAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data de criação ISO 8601"
+          },
+          "updatedAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data de atualização ISO 8601"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}
